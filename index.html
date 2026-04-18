@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AzureBay Luxury Hotel</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Flatpickr Date Picker -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon"><i class="fas fa-water"></i></span>
+        <span class="logo-text">AzureBay</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#restaurant">Restaurant</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img
+        src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=1600&auto=format&fit=crop"
+        alt="AzureBay resort aerial view"
+        class="hero-img"
+      />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content fade-in">
+      <p class="hero-eyebrow">Where Luxury Meets the Ocean</p>
+      <h1 class="hero-heading">
+        Hello.<br />
+        Welcome.<br />
+        Relax.
+      </h1>
+      <p class="hero-sub">
+        Nestled along the crystalline shores of the Aegean, AzureBay offers an unparalleled sanctuary of comfort, culture, and coastal elegance.
+      </p>
+      <a href="#rooms" class="btn btn-outline-light">Explore Rooms</a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ========== BOOKING BAR ========== -->
+  <section class="booking-bar" id="booking">
+    <div class="booking-container">
+      <div class="booking-field">
+        <label for="checkin"><i class="fas fa-calendar-check"></i> Check-in</label>
+        <input type="text" id="checkin" class="datepicker" placeholder="Select date" readonly />
+      </div>
+      <div class="booking-divider"></div>
+      <div class="booking-field">
+        <label for="checkout"><i class="fas fa-calendar-times"></i> Check-out</label>
+        <input type="text" id="checkout" class="datepicker" placeholder="Select date" readonly />
+      </div>
+      <div class="booking-divider"></div>
+      <div class="booking-field">
+        <label for="adults"><i class="fas fa-user"></i> Adults</label>
+        <select id="adults">
+          <option value="1">1 Adult</option>
+          <option value="2" selected>2 Adults</option>
+          <option value="3">3 Adults</option>
+          <option value="4">4 Adults</option>
+        </select>
+      </div>
+      <div class="booking-divider"></div>
+      <div class="booking-field">
+        <label for="children"><i class="fas fa-child"></i> Children</label>
+        <select id="children">
+          <option value="0" selected>0 Children</option>
+          <option value="1">1 Child</option>
+          <option value="2">2 Children</option>
+          <option value="3">3 Children</option>
+        </select>
+      </div>
+      <button class="btn btn-primary booking-btn" id="searchBtn">
+        <i class="fas fa-search"></i> Search Rooms
+      </button>
+    </div>
+    <p class="booking-error" id="bookingError"></p>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section class="about section-padding" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Left: stacked images -->
+        <div class="about-images reveal-left">
+          <div class="about-img-main">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&auto=format&fit=crop" alt="Pool view" />
+          </div>
+          <div class="about-img-secondary">
+            <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=400&auto=format&fit=crop" alt="Hotel room" />
+          </div>
+        </div>
+        <!-- Right: text -->
+        <div class="about-text reveal-right">
+          <p class="section-eyebrow">Raising Comfort to the Highest Level</p>
+          <h2 class="section-heading">Welcome to<br />AzureBay Hotel</h2>
+          <div class="heading-line"></div>
+          <p class="about-desc">
+            AzureBay is the right choice for travellers seeking a rare combination of charm, peace, and quiet — a convenient retreat from which to explore the breathtaking surroundings of the Aegean coast.
+          </p>
+          <p class="about-desc">
+            Our three-floor property seamlessly blends contemporary design with Mediterranean warmth. From our terraced infinity pool to our world-class dining, every detail is crafted to delight.
+          </p>
+          <a href="#rooms" class="btn btn-gold">Read More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AMENITIES SECTION ========== -->
+  <section class="amenities" id="amenities">
+    <div class="amenities-bg">
+      <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1600&auto=format&fit=crop" alt="Resort pool" />
+      <div class="amenities-overlay"></div>
+    </div>
+    <div class="amenities-card reveal-up">
+      <p class="section-eyebrow light">Our Services</p>
+      <h2 class="section-heading light">Our Amenities</h2>
+      <div class="heading-line"></div>
+      <p class="amenities-desc">
+        Arranged across three floors without a lift. On the ground floor, apart from the reception, there is a comfortable lounge where you can sit and enjoy tea.
+      </p>
+      <div class="amenities-grid">
+        <div class="amenity-item">
+          <i class="fas fa-swimming-pool"></i>
+          <span>Swimming Pool</span>
+        </div>
+        <div class="amenity-item">
+          <i class="fas fa-spa"></i>
+          <span>Spa &amp; Massage</span>
+        </div>
+        <div class="amenity-item">
+          <i class="fas fa-dumbbell"></i>
+          <span>Gym &amp; Yoga</span>
+        </div>
+        <div class="amenity-item">
+          <i class="fas fa-umbrella-beach"></i>
+          <span>Private Beach</span>
+        </div>
+        <div class="amenity-item">
+          <i class="fas fa-sailboat"></i>
+          <span>Boat Tours</span>
+        </div>
+        <div class="amenity-item">
+          <i class="fas fa-water"></i>
+          <span>Diving &amp; Snorkeling</span>
+        </div>
+        <div class="amenity-item">
+          <i class="fas fa-utensils"></i>
+          <span>Restaurant</span>
+        </div>
+        <div class="amenity-item">
+          <i class="fas fa-building"></i>
+          <span>Conference Room</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ROOMS & SUITES SECTION ========== -->
+  <section class="rooms section-padding" id="rooms">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <div>
+          <p class="section-eyebrow">Raising Comfort to the Highest Level</p>
+          <h2 class="section-heading">Rooms &amp; Suites</h2>
+          <div class="heading-line"></div>
+        </div>
+        <a href="#" class="btn btn-outline-dark">View All</a>
+      </div>
+      <div class="rooms-grid">
+        <!-- Room 1 -->
+        <div class="room-card reveal-up">
+          <div class="room-img-wrap">
+            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&auto=format&fit=crop" alt="Deluxe Room" />
+            <span class="room-badge">Most Popular</span>
+          </div>
+          <div class="room-info">
+            <h3>Deluxe Sea View</h3>
+            <p>Panoramic ocean views, king bed, private terrace.</p>
+            <div class="room-footer">
+              <span class="room-price"><em>from</em> $320<span>/night</span></span>
+              <a href="#booking" class="btn btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <!-- Room 2 -->
+        <div class="room-card reveal-up" style="--delay: 0.15s">
+          <div class="room-img-wrap">
+            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&auto=format&fit=crop" alt="Junior Suite" />
+          </div>
+          <div class="room-info">
+            <h3>Junior Suite</h3>
+            <p>Spacious suite with lounge area, garden views, and jetted tub.</p>
+            <div class="room-footer">
+              <span class="room-price"><em>from</em> $480<span>/night</span></span>
+              <a href="#booking" class="btn btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <!-- Room 3 -->
+        <div class="room-card reveal-up" style="--delay: 0.3s">
+          <div class="room-img-wrap">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&auto=format&fit=crop" alt="Presidential Suite" />
+            <span class="room-badge luxury">Presidential</span>
+          </div>
+          <div class="room-info">
+            <h3>Presidential Suite</h3>
+            <p>Ultimate luxury with private pool, butler service, and full sea vista.</p>
+            <div class="room-footer">
+              <span class="room-price"><em>from</em> $950<span>/night</span></span>
+              <a href="#booking" class="btn btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS SECTION ========== -->
+  <section class="testimonials" id="testimonials">
+    <div class="testimonials-bg">
+      <img src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=1600&auto=format&fit=crop" alt="Terrace view" />
+      <div class="testimonials-overlay"></div>
+    </div>
+    <div class="testimonials-content reveal-up">
+      <p class="section-eyebrow light">At the Heart of Communities</p>
+      <h2 class="section-heading light">People Say</h2>
+      <div class="heading-line center"></div>
+
+      <div class="testimonials-slider" id="testimonialSlider">
+        <!-- Slide 1 -->
+        <div class="testimonial-slide active">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-left quote-icon"></i>
+            <p class="testimonial-text">
+              We stayed here with our family and are fully satisfied with our vacation. Rooms are very modern, have all needed amenities. The service is just perfect. We will for sure come back.
+            </p>
+            <div class="testimonial-author">
+              <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Kate Palmer" />
+              <div>
+                <strong>Kate Palmer</strong>
+                <span>Idaho, USA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-left quote-icon"></i>
+            <p class="testimonial-text">
+              A truly magical experience. The infinity pool overlooking the sea was extraordinary, and the staff went above and beyond every single day. This is the most beautiful place I have ever stayed.
+            </p>
+            <div class="testimonial-author">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="James Whitfield" />
+              <div>
+                <strong>James Whitfield</strong>
+                <span>London, UK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-left quote-icon"></i>
+            <p class="testimonial-text">
+              The restaurant deserves special mention — every meal was a culinary journey. Combined with the stunning views and impeccable rooms, AzureBay is in a league of its own.
+            </p>
+            <div class="testimonial-author">
+              <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sofia Marchetti" />
+              <div>
+                <strong>Sofia Marchetti</strong>
+                <span>Milan, Italy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-dots" id="sliderDots">
+        <button class="dot active" data-index="0" aria-label="Testimonial 1"></button>
+        <button class="dot" data-index="1" aria-label="Testimonial 2"></button>
+        <button class="dot" data-index="2" aria-label="Testimonial 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY SECTION ========== -->
+  <section class="gallery section-padding" id="gallery">
+    <div class="container">
+      <div class="text-center reveal-up">
+        <p class="section-eyebrow">Visual Stories</p>
+        <h2 class="section-heading">Our Gallery</h2>
+        <div class="heading-line center"></div>
+      </div>
+      <div class="gallery-grid reveal-up">
+        <div class="gallery-item tall">
+          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&auto=format&fit=crop" alt="Pool deck" />
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=400&auto=format&fit=crop" alt="Suite bedroom" />
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=400&auto=format&fit=crop" alt="Lounge" />
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+        </div>
+        <div class="gallery-item wide">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&auto=format&fit=crop" alt="Aerial resort" />
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&auto=format&fit=crop" alt="Restaurant" />
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+      <button class="lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button>
+      <button class="lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button>
+      <div class="lightbox-img-wrap">
+        <img src="" alt="Gallery image" id="lightboxImg" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RESTAURANT SECTION ========== -->
+  <section class="restaurant section-padding" id="restaurant">
+    <div class="container">
+      <div class="restaurant-grid">
+        <!-- Left: image -->
+        <div class="restaurant-img reveal-left">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&auto=format&fit=crop" alt="Restaurant interior" />
+        </div>
+        <!-- Right: text + accordion -->
+        <div class="restaurant-text reveal-right">
+          <p class="section-eyebrow">Fine Dining</p>
+          <h2 class="section-heading">Our Restaurant</h2>
+          <div class="heading-line"></div>
+          <p class="restaurant-desc">
+            The buffet breakfast is served in the lounge on the ground floor and also outside on our little patio. Our chefs craft each dish with locally-sourced, seasonal ingredients.
+          </p>
+
+          <!-- Accordion -->
+          <div class="accordion" id="menuAccordion">
+            <!-- Italian -->
+            <div class="accordion-item active">
+              <button class="accordion-trigger">
+                <span><i class="fas fa-leaf"></i> Italian Kitchen</span>
+                <i class="fas fa-plus accordion-icon"></i>
+              </button>
+              <div class="accordion-body">
+                <p>With our Italian dishes cooked by professional chefs you will be feeling as if you are at an authentic Italian restaurant. Olive oil, wines and wheat bread are the keys of Italian kitchen.</p>
+              </div>
+            </div>
+            <!-- Mexican -->
+            <div class="accordion-item">
+              <button class="accordion-trigger">
+                <span><i class="fas fa-fire"></i> Mexican Kitchen</span>
+                <i class="fas fa-plus accordion-icon"></i>
+              </button>
+              <div class="accordion-body">
+                <p>Bold spices, rich salsas, and authentic tortillas made fresh daily. Our Mexican kitchen brings vibrant flavours of Oaxacan cuisine to your table.</p>
+              </div>
+            </div>
+            <!-- Japanese -->
+            <div class="accordion-item">
+              <button class="accordion-trigger">
+                <span><i class="fas fa-fish"></i> Japanese Kitchen</span>
+                <i class="fas fa-plus accordion-icon"></i>
+              </button>
+              <div class="accordion-body">
+                <p>From perfectly-crafted sushi to umami-rich ramen, our Japanese kitchen celebrates precision and simplicity in every dish, using the finest ocean-fresh ingredients.</p>
+              </div>
+            </div>
+            <!-- Indian -->
+            <div class="accordion-item">
+              <button class="accordion-trigger">
+                <span><i class="fas fa-pepper-hot"></i> Indian Kitchen</span>
+                <i class="fas fa-plus accordion-icon"></i>
+              </button>
+              <div class="accordion-body">
+                <p>A vibrant tapestry of spices and slow-cooked curries. Our Indian kitchen offers vegetarian and non-vegetarian options inspired by the royal kitchens of Rajasthan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section class="contact section-padding" id="contact">
+    <div class="container">
+      <div class="text-center reveal-up">
+        <p class="section-eyebrow">Get in Touch</p>
+        <h2 class="section-heading">Contact Us</h2>
+        <div class="heading-line center"></div>
+      </div>
+      <div class="contact-grid">
+        <!-- Form -->
+        <div class="contact-form-wrap reveal-left">
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="contactName">Full Name</label>
+              <input type="text" id="contactName" placeholder="Your full name" />
+              <span class="form-error" id="nameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" placeholder="your@email.com" />
+              <span class="form-error" id="emailError"></span>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="5" placeholder="How can we help you?"></textarea>
+              <span class="form-error" id="messageError"></span>
+            </div>
+            <button type="submit" class="btn btn-gold full-width">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+            <p class="form-success" id="formSuccess"></p>
+          </form>
+        </div>
+        <!-- Info -->
+        <div class="contact-info reveal-right">
+          <div class="info-card">
+            <div class="info-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>Address</strong>
+                <p>12 Aegean Cove Lane,<br />Santorini, Greece 84700</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-phone-alt"></i>
+              <div>
+                <strong>Phone</strong>
+                <p>+30 2286 024 680</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <strong>Email</strong>
+                <p>reservations@azurebay.com</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <strong>Reception Hours</strong>
+                <p>24 / 7 — Always here for you</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo footer-logo">
+            <span class="logo-icon"><i class="fas fa-water"></i></span>
+            <span class="logo-text">AzureBay</span>
+          </a>
+          <p>A sanctuary of comfort and coastal elegance, where every moment becomes a cherished memory.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#rooms">Rooms &amp; Suites</a></li>
+            <li><a href="#amenities">Amenities</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#restaurant">Restaurant</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Spa Treatments</a></li>
+            <li><a href="#">Boat Excursions</a></li>
+            <li><a href="#">Private Events</a></li>
+            <li><a href="#">Conference Facilities</a></li>
+            <li><a href="#">Airport Transfer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p>Subscribe for exclusive offers and travel inspiration.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email" />
+            <button class="btn btn-gold btn-sm">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 AzureBay Luxury Hotel. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Flatpickr JS -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="index.js"></script>
+</body>
+</html>
